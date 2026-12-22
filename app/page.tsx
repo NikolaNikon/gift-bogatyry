@@ -179,9 +179,9 @@ export default function Home() {
                   <img
                     srcSet="/images/banya-zone-600.webp 600w, /images/banya-zone-900.webp 900w, /images/banya-zone.webp 1200w"
                   sizes="(max-width: 1080px) 92vw, 46vw"
-                    alt="Банная зона «Три Богатырей» с деревянными купелями и мозаичной стеной"
+                    alt="Терраса бани «Три Богатыря» с горячим чаном-купелью под навесом и муралом с богатырями"
                     width={1200}
-                    height={800}
+                    height={750}
                     loading="lazy"
                     decoding="async"
                   />
@@ -216,7 +216,7 @@ export default function Home() {
                   <img
                     srcSet="/images/timashevsk-600.webp 600w, /images/timashevsk-900.webp 900w, /images/timashevsk.webp 1200w"
                     sizes="(max-width: 1080px) 92vw, 46vw"
-                    alt="Зелёный двор «Тимашевских бань» в Тимашевске: деревянная терраса с навесом и шезлонги у летнего павильона"
+                    alt="Двор «Тимашевских бань» в Тимашевске: деревянная терраса с навесом, диваны и шезлонги на зелёном газоне"
                     width={1200}
                     height={750}
                     loading="lazy"
