@@ -8,7 +8,7 @@ import "./globals.css";
 
 const unbounded = Unbounded({
   subsets: ["cyrillic", "latin"],
-  weight: ["400", "500", "600"],
+  weight: ["500", "600"],
   variable: "--font-unbounded",
   display: "swap",
 });
@@ -100,6 +100,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   const jsonLd = buildJsonLd();
   return (
     <html lang="ru" className={`${unbounded.variable} ${openSans.variable}`}>
+      <head>
+        {/* hero-фото — LCP-элемент на мобильных: грузим раньше остального */}
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-800.webp"
+          imageSrcSet="/images/hero-800.webp 800w, /images/hero-1200.webp 1200w, /images/hero.webp 1600w"
+          imageSizes="(max-width: 1080px) 92vw, 46vw"
+          fetchPriority="high"
+        />
+      </head>
       <body>
         {/* Класс .js включает анимации появления; без JS контент виден сразу */}
         <Script id="js-flag" strategy="beforeInteractive">

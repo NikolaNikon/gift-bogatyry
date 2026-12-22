@@ -11,6 +11,8 @@
   --mut2: #8a8582;
   --beige: #cb8748;
   --beige-d: #b26f33;
+  /* затемнённый бежевый для текста на цветной плашке (контраст ≥ 4.5:1 по WCAG AA) */
+  --beige-a: #a9652b;
   --beige-l: #efd6be;
   --green: #26a595;
   --green-l: #b9e4db;
@@ -60,7 +62,7 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
   display: inline-flex; align-items: center; gap: 6px; border-radius: var(--rp); padding: 8px 14px;
   font: 700 12px/1 var(--b); letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
 }
-.tag.beige { background: var(--beige); }
+.tag.beige { background: var(--beige-a); }
 .tag.green { background: var(--green); }
 .tag.dark { background: var(--g); }
 .ph { border-bottom: 2px dashed var(--beige); background: rgba(203, 135, 72, 0.1); padding: 0 3px; border-radius: 3px; }
@@ -73,8 +75,8 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: translateY(0); }
-.btn-beige { background: var(--beige); color: #fff; box-shadow: 0 10px 30px rgba(203, 135, 72, 0.35); }
-.btn-beige:hover { background: var(--beige-d); }
+.btn-beige { background: var(--beige-a); color: #fff; box-shadow: 0 10px 30px rgba(203, 135, 72, 0.35); }
+.btn-beige:hover { background: #8f5321; }
 .btn-o { border: 2px solid rgba(255, 255, 255, 0.55); color: #fff; background: transparent; }
 .btn-o:hover { border-color: #fff; background: rgba(255, 255, 255, 0.06); }
 .btn-sm { padding: 12px 20px; font-size: 14px; }
@@ -291,8 +293,9 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 .ftr address { line-height: 1.9; }
 .ftr address a { display: inline; }
 .ftr-seller { margin-top: 14px; }
-.ftr-b { margin-top: 42px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13px; color: #8a8582; }
-.ftr-b a { display: inline; margin: 0; }
+.ftr-b { margin-top: 42px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 13px; color: #b4aea8; }
+.ftr-b a { display: inline; margin: 0; text-decoration: underline; text-underline-offset: 2px; }
+.inline-link { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 /* ---------- анимации ---------- */
 @keyframes giftFloat { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-8px); } }
@@ -375,6 +378,9 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .ftr .wrap:first-child { grid-template-columns: 1fr; }
   .bath-caption { font-size: 17px; }
 }
+
+/* Нижние секции рендерим по мере прокрутки — меньше работы главного потока при загрузке */
+main > .sec { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* ---------- 404 ---------- */
 .nf { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }

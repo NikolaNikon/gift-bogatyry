@@ -61,7 +61,8 @@ export default function Home() {
             <div className="hero-media anim a2">
               <div className="photo">
                 <img
-                  src="/images/hero.webp"
+                  srcSet="/images/hero-800.webp 800w, /images/hero-1200.webp 1200w, /images/hero.webp 1600w"
+                  sizes="(max-width: 1080px) 92vw, 46vw"
                   alt="Мастер бани парит гостя берёзовым веником в парной «Три Богатырей» в Краснодаре"
                   width={1600}
                   height={1067}
@@ -123,7 +124,8 @@ export default function Home() {
               <Reveal as="article" className="bath">
                 <div className="ph-img">
                   <img
-                    src="/images/banya-zone.webp"
+                    srcSet="/images/banya-zone-600.webp 600w, /images/banya-zone-900.webp 900w, /images/banya-zone.webp 1200w"
+                  sizes="(max-width: 1080px) 92vw, 46vw"
                     alt="Банная зона «Три Богатырей» с деревянными купелями и мозаичной стеной"
                     width={1200}
                     height={800}
@@ -197,7 +199,8 @@ export default function Home() {
           <div className="wrap what">
             <Reveal className="photo">
               <img
-                src="/images/master-venik.webp"
+                srcSet="/images/master-venik-600.webp 600w, /images/master-venik-900.webp 900w, /images/master-venik.webp 1200w"
+                sizes="(max-width: 1080px) 92vw, 46vw"
                 alt="Мастер готовит берёзовый веник для парения гостя в мужской бане «Три Богатыря»"
                 width={1200}
                 height={800}
@@ -295,7 +298,8 @@ export default function Home() {
           <div className="wrap use">
             <Reveal className="photo">
               <img
-                src="/images/kupele.webp"
+                srcSet="/images/kupele-600.webp 600w, /images/kupele-900.webp 900w, /images/kupele.webp 1200w"
+                sizes="(max-width: 1080px) 92vw, 46vw"
                 alt="Гость принимает ледяную воду у деревянной купели в парной «Три Богатырей»"
                 width={1200}
                 height={800}
@@ -436,7 +440,7 @@ export default function Home() {
         <div className="wrap ftr-b">
           <span>© {new Date().getFullYear()} «Три Богатыря» · Парим с {MB.since} года</span>
           <span>
-            Сертификаты продаёт {brand.name} · <a href={brand.url} rel="noopener">chistopar.ru</a>
+            Сертификаты продаёт {brand.name} · <a className="inline-link" href={brand.url} rel="noopener">chistopar.ru</a>
           </span>
         </div>
       </footer>
