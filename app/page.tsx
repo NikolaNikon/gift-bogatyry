@@ -24,7 +24,18 @@ const PAY_LOGOS: Record<string, { src: string; w: number; h: number; alt: string
   "ЮMoney": { src: "/images/pay-yumoney.png", w: 81, h: 56, alt: "Логотип ЮMoney" },
 };
 
-export default function Home() {
+export default function PayMethods() {
+  return PAYMENT_METHODS.map((m) => (
+    <span className="m" key={m}>
+      {PAY_LOGOS[m] && (
+        <img src={PAY_LOGOS[m].src} alt={PAY_LOGOS[m].alt} width={PAY_LOGOS[m].w} height={PAY_LOGOS[m].h} loading="lazy" decoding="async" />
+      )}{" "}
+      {m}
+    </span>
+  ));
+}
+
+function Home() {
   return (
     <>
       <Header />
@@ -50,9 +61,10 @@ export default function Home() {
                   Где действует
                 </a>
               </div>
-              <p className="pay-line anim a4">
-                Оплата любым удобным способом: картой, СБП, SberPay, ЮMoney
-              </p>
+              <div className="pay-line anim a4" aria-label="Способы оплаты: банковские карты, СБП, SberPay, ЮMoney">
+                <span>Оплата любым удобным способом</span>
+                <PayMethods />
+              </div>
               <dl className="facts anim a5">
                 <div>
                   <dt>2 бани — один подарок</dt>
@@ -297,14 +309,7 @@ export default function Home() {
             <Script src={EGIFT.widgetSrc} strategy="afterInteractive" />
             <Reveal className="yk" id="payment">
               <b>Оплата любым удобным способом</b>
-              {PAYMENT_METHODS.map((m) => (
-                <span className="m" key={m}>
-                  {PAY_LOGOS[m] && (
-                    <img src={PAY_LOGOS[m].src} alt={PAY_LOGOS[m].alt} width={PAY_LOGOS[m].w} height={PAY_LOGOS[m].h} loading="lazy" decoding="async" />
-                  )}{" "}
-                  {m}
-                </span>
-              ))}
+              <PayMethods />
             </Reveal>
           </div>
         </section>
