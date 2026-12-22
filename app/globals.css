@@ -439,14 +439,9 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .sch-card { padding: 16px 18px; border-radius: 16px; }
   .sch-card b { font-size: 18px; }
   .sch-sub { font-size: 13px; }
-  .sch-arrows { min-height: 52px; }
-  .sch-arrows::before { content: ""; position: absolute; left: 50%; top: 0; width: 3px; height: 50%; margin-left: -1.5px; border-radius: 3px; background: var(--g); }
-  .sch-arrows::after { content: ""; position: absolute; left: 25%; right: 25%; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: var(--g); }
-  .sch-arrows span { width: 3px; height: calc(50% - 3px); top: 50%; left: calc(25% - 1.5px); right: auto; border-radius: 3px; background: var(--g); transform: none; }
-  .sch-arrows span:nth-child(2) { display: block; left: calc(75% - 1.5px); transform: none; }
-  .sch-arrows span::after { right: auto; left: 50%; top: auto; bottom: -6px; transform: translateX(-50%); border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 9px solid var(--g); border-bottom: 0; }
-  .sch-list { gap: 10px; padding: 0 14px 6px; }
-  .sch-item { font-size: 14.5px; padding: 12px 14px; gap: 10px; }
+  .sch-arrows { display: none; }
+  .sch-list { gap: 10px; padding: 0 6px; margin-top: 14px; }
+  .sch-item { font-size: 15px; padding: 13px 14px; gap: 10px; }
   .sch-item .dot { flex: 0 0 auto; }
   .concept { grid-template-columns: 1fr; gap: 14px; margin-bottom: 26px; }
   .cta-in { gap: 22px; padding: 28px 20px; border-radius: 22px; }
