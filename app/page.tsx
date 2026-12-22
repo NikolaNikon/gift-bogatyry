@@ -143,7 +143,6 @@ export default function Home() {
               {RECIPIENTS.map((r, i) => (
                 <Reveal as="li" key={r.who} className="recip" delay={i * 60}>
                   <h3>{r.who}</h3>
-                  <p>{r.text}</p>
                 </Reveal>
               ))}
             </ul>
