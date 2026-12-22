@@ -24,7 +24,7 @@ const PAY_LOGOS: Record<string, { src: string; w: number; h: number; alt: string
   "ЮMoney": { src: "/images/pay-yumoney.png", w: 81, h: 56, alt: "Логотип ЮMoney" },
 };
 
-export default function PayMethods() {
+function PayMethods() {
   return PAYMENT_METHODS.map((m) => (
     <span className="m" key={m}>
       {PAY_LOGOS[m] && (
@@ -35,7 +35,7 @@ export default function PayMethods() {
   ));
 }
 
-function Home() {
+export default function Home() {
   return (
     <>
       <Header />
