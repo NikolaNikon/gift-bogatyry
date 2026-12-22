@@ -1,0 +1,64 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const LINKS = [
+  { href: "#why", label: "Почему сертификат" },
+  { href: "#baths", label: "Где действует" },
+  { href: "#catalog", label: "Каталог" },
+  { href: "#use", label: "Как использовать" },
+  { href: "#faq", label: "Вопросы" },
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className={`hdr${scrolled ? " is-scrolled" : ""}`}>
+      <div className="wrap">
+        <a className="logo" href="#top" aria-label="Чистопар — эксперты в банном деле, на главную">
+          <img src="/images/logo-white.webp" alt="Логотип Чистопар — эксперты в банном деле" width={471} height={321} />
+        </a>
+        <nav id="menu" className={`nav${open ? " open" : ""}`} aria-label="Основное меню">
+          {LINKS.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+              {l.label}
+            </a>
+          ))}
+        </nav>
+        <div className="hdr-r">
+          <a className="btn btn-beige btn-sm" href="#catalog">
+            Купить сертификат
+          </a>
+          <button
+            type="button"
+            className={`burger${open ? " open" : ""}`}
+            aria-label={open ? "Закрыть меню" : "Открыть меню"}
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
