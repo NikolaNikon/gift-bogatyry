@@ -360,7 +360,6 @@ export default function Home() {
                   </li>
                 ))}
               </ol>
-              <p className="use-note">Один сертификат — две бани. Можно потратить в той, куда удобнее приехать.</p>
             </Reveal>
           </div>
         </section>
