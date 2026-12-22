@@ -51,7 +51,7 @@ export default function Home() {
                 </a>
               </div>
               <p className="pay-line anim a4">
-                <span className="yk">ЮKassa</span> Оплата любым удобным способом: картой, СБП, SberPay, ЮMoney
+                Оплата любым удобным способом: картой, СБП, SberPay, ЮMoney
               </p>
               <dl className="facts anim a5">
                 <div>
