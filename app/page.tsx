@@ -296,7 +296,6 @@ export default function Home() {
             </div>
             <Script src={EGIFT.widgetSrc} strategy="afterInteractive" />
             <Reveal className="yk" id="payment">
-              <span className="yk-badge">ЮKassa</span>
               <b>Оплата любым удобным способом</b>
               {PAYMENT_METHODS.map((m) => (
                 <span className="m" key={m}>

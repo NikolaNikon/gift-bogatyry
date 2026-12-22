@@ -43,7 +43,7 @@ tar -C out -czf - . | "${SSH[@]}" "tar -C $REMOTE_DIR/releases/$RELEASE -xzf -"
 echo "→ проверяю страницу"
 # Проверки выполняются на самом сервере (через публичный IP), чтобы результат
 # не зависел от сети, из которой запущен деплой.
-RESULT=$("${SSH[@]}" "c(){ curl -s -o /dev/null -w '%{http_code}' -H 'Host: $DOMAIN' http://$HOST\$1; }; echo \"\$(c /) \$(c /robots.txt) \$(c /sitemap.xml) \$(c /no-such-page)\"")
+RESULT=$("${SSH[@]}" "c(){ curl -s -o /dev/null -w '%{http_code}' --resolve $DOMAIN:443:$HOST https://$DOMAIN\$1; }; echo \"\$(c /) \$(c /robots.txt) \$(c /sitemap.xml) \$(c /no-such-page)\"")
 read -r C1 C2 C3 C4 <<<"$RESULT"
 echo "  / = $C1, /robots.txt = $C2, /sitemap.xml = $C3, неизвестная страница = $C4"
 [ "$C1" = "200" ] && [ "$C2" = "200" ] && [ "$C3" = "200" ] && [ "$C4" = "404" ] \
