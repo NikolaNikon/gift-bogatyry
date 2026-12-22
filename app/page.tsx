@@ -494,16 +494,16 @@ export default function Home() {
             <h2>Оплата</h2>
             <p>Платежи проводит ЮKassa. Данные карты не хранятся на сайте.</p>
             <p className="ftr-seller">
-              {LEGAL.bathOperator.full}.
+              Продавец: {LEGAL.seller.full}.
               <br />
-              ИНН {LEGAL.bathOperator.inn}, ОГРНИП {LEGAL.bathOperator.ogrnip}.
+              ИНН {LEGAL.seller.inn}, ОГРНИП {LEGAL.seller.ogrnip}.
             </p>
           </div>
         </div>
         <div className="wrap ftr-b">
           <span>© {new Date().getFullYear()} «Три Богатыря» · Парим с {MB.since} года</span>
           <span>
-            {LEGAL.bathOperator.short} · ИНН {LEGAL.bathOperator.inn} · ОГРНИП {LEGAL.bathOperator.ogrnip} ·{" "}
+            {LEGAL.seller.short} · ИНН {LEGAL.seller.inn} · ОГРНИП {LEGAL.seller.ogrnip} ·{" "}
             <a className="inline-link" href="/requisites">
               Реквизиты
             </a>
