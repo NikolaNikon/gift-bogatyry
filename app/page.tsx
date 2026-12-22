@@ -4,12 +4,10 @@ import Script from "next/script";
 import {
   BUY_STEPS,
   CATALOG,
-  CONCEPT,
   CONTACTS,
   EGIFT,
   FAQ,
   LEGAL,
-  PAINS,
   PAYMENT_METHODS,
   RECIPIENTS,
   SOLUTIONS,
@@ -17,22 +15,15 @@ import {
   USE_STEPS,
 } from "@/lib/site";
 
-const { mainBath: MB, secondBath: SB, brand } = CONTACTS;
+const { mainBath: MB, secondBath: SB, brand, support: SUP } = CONTACTS;
 
-const PAY_ICONS: Record<string, string> = {
-  "Банковские карты": "M3 6h18v12H3z M3 10h18",
-  "СБП": "M7 3h10v18H7z M10 18h4",
-  "SberPay": "M5 19v-6a7 7 0 0 1 14 0v6 M9 19h6",
-  "ЮMoney": "M12 3v18 M8 7h8 M8 12h8",
+/** Официальные логотипы способов оплаты ЮKassa */
+const PAY_LOGOS: Record<string, { src: string; w: number; h: number; alt: string }> = {
+  "Банковские карты": { src: "/images/pay-mir.png", w: 79, h: 56, alt: "Логотип платёжной системы МИР" },
+  "СБП": { src: "/images/pay-sbp.png", w: 45, h: 56, alt: "Логотип Системы быстрых платежей (СБП)" },
+  "SberPay": { src: "/images/pay-sberpay.png", w: 112, h: 56, alt: "Логотип SberPay" },
+  "ЮMoney": { src: "/images/pay-yumoney.png", w: 81, h: 56, alt: "Логотип ЮMoney" },
 };
-
-function PayIcon({ name }: { name: string }) {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={PAY_ICONS[name] ?? "M12 4v16 M4 12h16"} />
-    </svg>
-  );
-}
 
 export default function Home() {
   return (
@@ -113,17 +104,7 @@ export default function Home() {
             <Reveal className="sec-h">
               <p className="eyebrow">Знакомая история?</p>
               <h2 id="why-title">Подарок, который не хочется переделывать</h2>
-              <p className="sub">День рождения, 23 февраля, годовщина или просто «хочу порадовать» — и снова муки выбора.</p>
             </Reveal>
-            <ul className="pains" role="list">
-              {PAINS.map((p, i) => (
-                <Reveal as="li" key={p.title} className="pain" delay={i * 80}>
-                  <span className="x" aria-hidden="true">✕</span>
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </Reveal>
-              ))}
-            </ul>
             <Reveal className="solve">
               <div>
                 <h3>Сертификат Чистопар снимает выбор с вас</h3>
@@ -181,11 +162,6 @@ export default function Home() {
                 <div className="sch-item"><i className="dot b" aria-hidden="true" />Тимашевские бани · Тимашевск</div>
               </div>
             </Reveal>
-            <Reveal className="concept">
-              {CONCEPT.map((c) => (
-                <p key={c}>{c}</p>
-              ))}
-            </Reveal>
             <div className="baths">
               <Reveal as="article" className="bath">
                 <div className="ph-img">
@@ -225,10 +201,17 @@ export default function Home() {
               </Reveal>
 
               <Reveal as="article" className="bath" delay={120}>
-                {/* Фото Тимашевских бань добавим из папки Яндекс.Диска */}
-                <div className="bath-ph pat wood" role="img" aria-label="Место под фото «Тимашевских бань» в Тимашевске — фото готовится">
-                  <img src="/images/logo-black.webp" alt="" width={471} height={321} loading="lazy" />
-                  <span>Фото Тимашевских бань — из папки</span>
+                <div className="ph-img">
+                  <img
+                    srcSet="/images/timashevsk-600.webp 600w, /images/timashevsk-900.webp 900w, /images/timashevsk.webp 1200w"
+                    sizes="(max-width: 1080px) 92vw, 46vw"
+                    alt="Зелёный двор «Тимашевских бань» в Тимашевске: деревянная терраса с навесом и шезлонги у летнего павильона"
+                    width={1200}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="tag dark">Тимашевские бани · Тимашевск</span>
                   <span className="ok">Сертификат действует</span>
                 </div>
                 <div className="bath-b">
@@ -318,10 +301,6 @@ export default function Home() {
                 </Reveal>
               ))}
             </ul>
-            <p className="deliv">
-              <b>Как получить:</b> электронный сертификат с QR-кодом приходит на e-mail сразу после оплаты, вместе с чеком.
-              Покажите его на кассе любой из двух бань. Печатная доставка не требуется.
-            </p>
             {/* Реальный виджет продаж E-Gift: вставляет свою разметку в #certificate_widget */}
             <div className="egift" role="region" aria-label="Покупка сертификата">
               <p className="egift-h">Выберите номинал и оплатите</p>
@@ -338,13 +317,12 @@ export default function Home() {
               <b>Оплата любым удобным способом</b>
               {PAYMENT_METHODS.map((m) => (
                 <span className="m" key={m}>
-                  <PayIcon name={m} /> {m}
+                  {PAY_LOGOS[m] && (
+                    <img src={PAY_LOGOS[m].src} alt={PAY_LOGOS[m].alt} width={PAY_LOGOS[m].w} height={PAY_LOGOS[m].h} loading="lazy" decoding="async" />
+                  )}{" "}
+                  {m}
                 </span>
               ))}
-            </Reveal>
-            <Reveal as="p" className="pay-note">
-              Оплата в защищённом платёжном окне ЮKassa: банковские карты МИР, СБП, SberPay, ЮMoney. Данные карты не
-              хранятся на сайте.
             </Reveal>
           </div>
         </section>
@@ -464,16 +442,9 @@ export default function Home() {
               <Reveal className="sup-c">
                 <span className="tag beige">Сертификат и оплата</span>
                 <h3>Вопросы по покупке, оплате и сертификату</h3>
-                <p>{brand.name} — эксперты в банном деле.</p>
-                {CONTACTS.support.channel ? (
-                  <p className="big">{CONTACTS.support.channel}</p>
-                ) : (
-                  <p className="big">
-                    <a href={brand.phoneHref}>{brand.phone}</a>
-                  </p>
-                )}
-                <p>
-                  <a href={`mailto:${brand.email}`}>{brand.email}</a>
+                <p>Звоните в баню «Три Богатыря» — мы поможем с заказом, сертификатом и оплатой.</p>
+                <p className="big">
+                  <a href={SUP.phoneHref}>{SUP.phone}</a>
                 </p>
               </Reveal>
               <Reveal className="sup-c" delay={100}>
@@ -523,16 +494,16 @@ export default function Home() {
             <h2>Оплата</h2>
             <p>Платежи проводит ЮKassa. Данные карты не хранятся на сайте.</p>
             <p className="ftr-seller">
-              Продавец: {LEGAL.seller.full}.
+              {LEGAL.bathOperator.full}.
               <br />
-              ИНН {LEGAL.seller.inn}, ОГРНИП {LEGAL.seller.ogrnip}.
+              ИНН {LEGAL.bathOperator.inn}, ОГРНИП {LEGAL.bathOperator.ogrnip}.
             </p>
           </div>
         </div>
         <div className="wrap ftr-b">
           <span>© {new Date().getFullYear()} «Три Богатыря» · Парим с {MB.since} года</span>
           <span>
-            {LEGAL.seller.short} · ИНН {LEGAL.seller.inn} · ОГРНИП {LEGAL.seller.ogrnip} ·{" "}
+            {LEGAL.bathOperator.short} · ИНН {LEGAL.bathOperator.inn} · ОГРНИП {LEGAL.bathOperator.ogrnip} ·{" "}
             <a className="inline-link" href="/requisites">
               Реквизиты
             </a>

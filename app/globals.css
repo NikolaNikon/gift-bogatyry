@@ -159,7 +159,7 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 .pain .x { width: 40px; height: 40px; border-radius: 50%; background: #f4e3d2; color: var(--beige-d); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; margin-bottom: 18px; }
 .pain h3 { font-size: 18px; margin-bottom: 8px; font-weight: 500; }
 .pain p { color: var(--mut); font-size: 14.5px; }
-.solve { margin-top: 22px; background: var(--g); color: #fff; border-radius: 28px; padding: 40px 44px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
+.solve { margin-top: 34px; background: var(--g); color: #fff; border-radius: 28px; padding: 40px 44px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
 .solve h3 { font-size: 26px; margin-bottom: 10px; }
 .solve .s-sub { color: #cfc9c3; font-size: 15px; }
 .solve ul { display: grid; gap: 14px; }
@@ -186,10 +186,6 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 .bath-b .meta b { flex: 0 0 96px; color: var(--mut2); font-weight: 600; }
 .bath-b .meta a { text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
 .bath-b .meta a:hover { border-color: var(--beige); }
-.bath-ph { aspect-ratio: 16 / 10; background: var(--beige-l); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
-.bath-ph img { position: relative; width: 190px; }
-.bath-ph > span:not(.ok) { position: relative; margin-top: 6px; font: 700 11px/1 var(--b); letter-spacing: 0.1em; text-transform: uppercase; color: #7a4b1e; background: #fff; padding: 8px 12px; border-radius: var(--rp); }
-.bath-ph .ok { position: absolute; right: 18px; bottom: 18px; }
 .bath-caption { margin-top: 26px; text-align: center; font: 500 20px/1.4 var(--h); }
 .bath-caption span { color: var(--beige-d); }
 
@@ -197,7 +193,7 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 .what { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .what .photo { border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 4.4; }
 .what .photo img { width: 100%; height: 100%; object-fit: cover; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.chips { display: flex; flex-wrap: wrap; min-width: 0; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .chip { border-radius: var(--rp); padding: 10px 16px; font: 600 14px/1 var(--b); background: var(--gray-l); color: var(--ink); white-space: nowrap; flex: 0 0 auto; }
 .chip.b { background: var(--beige-l); }
 .chip.g { background: var(--green-l); }
@@ -278,6 +274,7 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 .faq p { color: var(--mut); padding: 0 0 22px; max-width: 720px; animation: fadeIn 0.35s var(--ease); }
 
 /* поддержка + подвал */
+.sup a[href^='tel:'] { white-space: nowrap; }
 .sup { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 36px; }
 .sup-c { border: 2px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 30px; background: rgba(255, 255, 255, 0.03); }
 .sup-c h3 { font-size: 20px; margin: 12px 0 8px; font-weight: 500; }
@@ -338,6 +335,7 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 
 .yk .m { display: inline-flex; align-items: center; gap: 7px; }
 .yk .m svg { color: var(--beige-d); }
+.yk .m img { height: 22px; width: auto; flex: 0 0 auto; }
 .pay-note { margin-top: 14px; font-size: 14px; color: var(--mut); max-width: 760px; }
 
 .cta-band { padding: 56px 0; }
@@ -432,15 +430,29 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .recip { padding: 22px; }
   .recip h3 { font-size: 22px; }
   .who-self { font-size: 16px; }
-  .scheme { display: grid; grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1.25fr); align-items: stretch; gap: 0; background: #fff; border-radius: 26px; padding: 28px 30px; margin-bottom: 26px; box-shadow: 0 14px 40px rgba(59, 59, 59, 0.06); }
-  .sch-card { align-self: center; display: flex; flex-direction: column; gap: 6px; background: var(--beige-l); border-radius: 18px; padding: 20px 22px; }
-  .sch-arrows { position: relative; min-height: 110px; }
-  .sch-arrows span { position: absolute; left: 6px; right: 14px; top: 50%; height: 3px; border-radius: 3px; background: var(--g); transform-origin: 0 50%; }
-  .sch-arrows span::after { content: ""; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); border-left: 12px solid var(--g); border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+  .scheme { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 18px; border-radius: 22px; }
+  .sch-card { padding: 16px 18px; border-radius: 16px; }
+  .sch-card b { font-size: 18px; }
+  .sch-sub { font-size: 13px; }
+  .sch-arrows { min-height: 60px; }
+  .sch-arrows span { width: 3px; left: calc(50% - 1.5px); right: auto; top: 8px; height: 36px; transform: none; }
+  .sch-arrows span::after { right: auto; left: 50%; top: auto; bottom: -7px; transform: translateX(-50%); border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 10px solid var(--g); border-bottom: 0; }
+  .sch-arrows span:nth-child(2) { display: none; }
+  .sch-list { gap: 10px; }
+  .sch-item { font-size: 15px; padding: 12px 14px; gap: 10px; }
+  .sch-item .dot { flex: 0 0 auto; }
   .concept { grid-template-columns: 1fr; gap: 14px; margin-bottom: 26px; }
-  .cta-in h2 { font-size: 26px; }
+  .cta-in { gap: 22px; }
+  .cta-in h2 { font-size: 26px; overflow-wrap: anywhere; }
   .cta-in .btn { width: 100%; }
+  .sup-c { padding: 22px 18px; border-radius: 20px; }
+  .sup-c .big { font-size: 20px; }
+  .yk { gap: 12px; padding: 16px 16px; }
+  .yk b { flex: 1 1 100%; }
+  .yk .m { padding: 8px 12px; font-size: 12.5px; }
 }
+
+@media (max-width: 360px) { .sup-c .big { font-size: 18.5px; } }
 
 /* Нижние секции рендерим по мере прокрутки — меньше работы главного потока при загрузке */
 main > .sec { content-visibility: auto; contain-intrinsic-size: auto 900px; }

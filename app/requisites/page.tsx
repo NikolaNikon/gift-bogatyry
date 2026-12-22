@@ -37,7 +37,7 @@ export default function RequisitesPage() {
         </dd>
         <dt>E-mail</dt>
         <dd>
-          <a href={`mailto:${seller.email}`}>{seller.email}</a>, <a href={`mailto:${CONTACTS.brand.email}`}>{CONTACTS.brand.email}</a>
+          <a href={`mailto:${seller.email}`}>{seller.email}</a>
         </dd>
       </dl>
 
@@ -78,8 +78,8 @@ export default function RequisitesPage() {
       </p>
 
       <p>
-        Условия покупки — в <a href="/oferta">публичной оферте</a>. Поддержка покупателей:{" "}
-        <a href={seller.phoneHref}>{seller.phone}</a>, <a href={`mailto:${CONTACTS.brand.email}`}>{CONTACTS.brand.email}</a>.
+        Условия покупки — в <a href="/oferta">публичной оферте</a>. Поддержка покупателей — баня «Три Богатыря»:{" "}
+        <a href={CONTACTS.support.phoneHref}>{CONTACTS.support.phone}</a>.
       </p>
     </LegalShell>
   );
