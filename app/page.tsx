@@ -3,16 +3,33 @@ import Reveal from "@/components/Reveal";
 import {
   BUY_STEPS,
   CATALOG,
+  CONCEPT,
   CONTACTS,
   FAQ,
   PAINS,
   PAYMENT_METHODS,
+  RECIPIENTS,
   SOLUTIONS,
   TERMS,
   USE_STEPS,
 } from "@/lib/site";
 
 const { mainBath: MB, secondBath: SB, brand } = CONTACTS;
+
+const PAY_ICONS: Record<string, string> = {
+  "Банковские карты": "M3 6h18v12H3z M3 10h18",
+  "СБП": "M7 3h10v18H7z M10 18h4",
+  "SberPay": "M5 19v-6a7 7 0 0 1 14 0v6 M9 19h6",
+  "ЮMoney": "M12 3v18 M8 7h8 M8 12h8",
+};
+
+function PayIcon({ name }: { name: string }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={PAY_ICONS[name] ?? "M12 4v16 M4 12h16"} />
+    </svg>
+  );
+}
 
 export default function Home() {
   return (
@@ -70,12 +87,18 @@ export default function Home() {
                   decoding="async"
                 />
               </div>
-              {/* Место под визуал сертификата — макет готовит дизайнер Чистопар */}
+              {/*
+                Место под визуал сертификата. Отрисовку готовит дизайнер Чистопар —
+                заменить содержимое .gift на его макет, сохранив размеры 5:6.9.
+              */}
               <div className="gift" aria-hidden="true">
                 <img src="/images/logo-black.webp" alt="" width={471} height={321} />
                 <p className="g-t">Подарочный сертификат</p>
-                <p className="g-s">Три Богатыря · Тимашевские бани</p>
-                <span className="g-b">визуал — дизайнер Чистопар</span>
+                <p className="g-s">электронный, в телефоне</p>
+                <ul className="g-baths">
+                  <li>Три Богатыря</li>
+                  <li>Тимашевские бани</li>
+                </ul>
               </div>
             </div>
           </div>
@@ -112,6 +135,29 @@ export default function Home() {
           </div>
         </section>
 
+
+        {/* ================= Кому подарить ================= */}
+        <section className="sec" id="who" aria-labelledby="who-title">
+          <div className="wrap">
+            <Reveal className="sec-h">
+              <p className="eyebrow">Кому подарить</p>
+              <h2 id="who-title">Банный сертификат уместен почти всем мужчинам</h2>
+              <p className="sub">Проверенный подарок на день рождения, 23 февраля, Новый год, годовщину или «спасибо за работу».</p>
+            </Reveal>
+            <ul className="who" role="list">
+              {RECIPIENTS.map((r, i) => (
+                <Reveal as="li" key={r.who} className="recip" delay={i * 60}>
+                  <h3>{r.who}</h3>
+                  <p>{r.text}</p>
+                </Reveal>
+              ))}
+            </ul>
+            <Reveal as="p" className="who-self">
+              …или подарите себе — повод найдётся. <a href="#catalog">Выбрать сертификат</a>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ================= Где действует ================= */}
         <section className="sec grayl pat round" id="baths" aria-labelledby="baths-title">
           <div className="wrap">
@@ -119,6 +165,23 @@ export default function Home() {
               <p className="eyebrow">Где действует</p>
               <h2 id="baths-title">Один сертификат — две бани</h2>
               <p className="sub">Подарок под любой формат: шумная мужская компания или закрытая баня с чаном.</p>
+            </Reveal>
+            <Reveal className="scheme" aria-label="Как работает сертификат Чистопар: один сертификат действует в двух банях">
+              <div className="sch-card">
+                <span className="sch-lbl">1 подарок</span>
+                <b>Сертификат Чистопар</b>
+                <span className="sch-sub">на кассе — QR-код</span>
+              </div>
+              <div className="sch-arrows" aria-hidden="true"><span /><span /></div>
+              <div className="sch-list">
+                <div className="sch-item"><i className="dot g" aria-hidden="true" />Три Богатыря · Краснодар</div>
+                <div className="sch-item"><i className="dot b" aria-hidden="true" />Тимашевские бани · Тимашевск</div>
+              </div>
+            </Reveal>
+            <Reveal className="concept">
+              {CONCEPT.map((c) => (
+                <p key={c}>{c}</p>
+              ))}
             </Reveal>
             <div className="baths">
               <Reveal as="article" className="bath">
@@ -269,8 +332,14 @@ export default function Home() {
               <span className="yk-badge">ЮKassa</span>
               <b>Оплата любым удобным способом</b>
               {PAYMENT_METHODS.map((m) => (
-                <span className="m" key={m}>{m}</span>
+                <span className="m" key={m}>
+                  <PayIcon name={m} /> {m}
+                </span>
               ))}
+            </Reveal>
+            <Reveal as="p" className="pay-note">
+              Оплата в защищённом платёжном окне ЮKassa: банковские карты МИР, СБП, SberPay, ЮMoney. Данные карты не
+              хранятся на сайте.
             </Reveal>
           </div>
         </section>
@@ -365,6 +434,20 @@ export default function Home() {
           </div>
         </section>
 
+
+        {/* ================= Нижний призыв ================= */}
+        <section className="cta-band green pat tile" aria-labelledby="cta-title">
+          <div className="wrap">
+            <Reveal className="cta-in">
+              <div>
+                <h2 id="cta-title">Не тратьте вечер на выбор</h2>
+                <p>Подарите впечатление: один сертификат — две бани, оплата через ЮKassa.</p>
+              </div>
+              <a className="btn btn-dark" href="#catalog">Купить сертификат</a>
+            </Reveal>
+          </div>
+        </section>
+
         {/* ================= Поддержка ================= */}
         <section className="sec dk pat dark wood" id="support" aria-labelledby="support-title">
           <div className="wrap">
@@ -407,8 +490,8 @@ export default function Home() {
       <footer className="ftr">
         <div className="wrap">
           <div>
-            <img src="/images/logo-white.webp" alt="Чистопар — эксперты в банном деле" width={471} height={321} loading="lazy" />
-            <p className="ftr-tag">{brand.tagline}</p>
+            <img src="/images/logo-tb-white.png" alt="Три Богатыря — мужская баня в Краснодаре" width={374} height={169} loading="lazy" />
+            <p className="ftr-tag">Электронные подарочные сертификаты «Чистопар» действуют в двух банях сети: «Три Богатыря» (Краснодар) и «Тимашевские бани. Чистопар» (Тимашевск).</p>
           </div>
           <div>
             <h2>Три Богатыря</h2>

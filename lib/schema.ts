@@ -50,6 +50,12 @@ export function buildJsonLd() {
     url: main.url,
     telephone: main.phone,
     image: abs("/images/banya-zone.webp"),
+    logo: {
+      "@type": "ImageObject",
+      url: abs("/images/logo-tb.png"),
+      width: 374,
+      height: 169,
+    },
     address: postal(main),
   };
 

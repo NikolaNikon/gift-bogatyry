@@ -6,7 +6,7 @@ const LINKS = [
   { href: "#why", label: "Почему сертификат" },
   { href: "#baths", label: "Где действует" },
   { href: "#catalog", label: "Каталог" },
-  { href: "#use", label: "Как использовать" },
+  { href: "#who", label: "Кому подарить" },
   { href: "#faq", label: "Вопросы" },
 ];
 
@@ -31,8 +31,11 @@ export default function Header() {
   return (
     <header className={`hdr${scrolled ? " is-scrolled" : ""}`}>
       <div className="wrap">
-        <a className="logo" href="#top" aria-label="Чистопар — эксперты в банном деле, на главную">
-          <img src="/images/logo-white.webp" alt="Логотип Чистопар — эксперты в банном деле" width={471} height={321} />
+        {/* Страница живёт на поддомене сайта бани — в шапке логотип Три Богатырей,
+            Чистопар остаётся продавцом сертификата мелкой подписью */}
+        <a className="logo" href="#top" aria-label="Три Богатыря — баня в Краснодаре, на главную">
+          <img src="/images/logo-tb-white.png" alt="Три Богатыря — баня в Краснодаре" width={374} height={169} fetchPriority="high" />
+          <span className="logo-sub">сертификат Чистопар</span>
         </a>
         <nav id="menu" className={`nav${open ? " open" : ""}`} aria-label="Основное меню">
           {LINKS.map((l) => (
