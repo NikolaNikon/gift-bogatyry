@@ -307,7 +307,7 @@ export default function Home() {
               <div id="certificate_widget" />
               <noscript>
                 <p>
-                  Для покупки нужен JavaScript. Без него позвоните {LEGAL.seller.phone} или напишите на {LEGAL.seller.email}.
+                  Для покупки нужен JavaScript. Без него позвоните в баню «Три Богатыря»: {SUP.phone}.
                 </p>
               </noscript>
             </div>
