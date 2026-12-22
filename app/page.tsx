@@ -411,7 +411,7 @@ export default function Home() {
             <Reveal className="cta-in">
               <div>
                 <h2 id="cta-title">Не тратьте вечер на выбор</h2>
-                <p>Подарите впечатление: один сертификат — две бани, оплата через ЮKassa.</p>
+                <p>Подарите впечатление: один сертификат — две бани.</p>
               </div>
               <a className="btn btn-dark" href="#catalog">Купить сертификат</a>
             </Reveal>

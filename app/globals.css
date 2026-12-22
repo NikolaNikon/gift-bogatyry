@@ -344,9 +344,9 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 
 .cta-band { padding: 56px 0; }
 .cta-in { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-.cta-in h2 { font-size: 34px; margin-bottom: 8px; }
+.cta-in h2 { font-size: 34px; margin-bottom: 8px; color: #fff; }
 .cta-in p { color: #eafaf6; font-size: 17px; }
-.cta-in .btn-dark { padding: 18px 32px; font-size: 16px; box-shadow: 0 14px 30px rgba(0,0,0,.18); }
+.cta-in .btn-dark { background: #2b2b2b; color: #fff; padding: 18px 32px; font-size: 16px; box-shadow: 0 14px 30px rgba(0,0,0,.18); }
 .cta-in .btn-dark:hover { background: #222; }
 
 /* ---------- анимации ---------- */
@@ -513,7 +513,7 @@ main > .sec { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 #certificate_widget .cert__info { white-space: normal; height: auto; min-height: 48px; }
 #certificate_widget .cert__head img, #certificate_widget .cert__image { width: 100%; }
 /* content-visibility создаёт containing block: fixed-попап виджета прилипал бы к секции, а не к окну */
-.sec#catalog, .sec#catalog * { content-visibility: visible !important; contain-intrinsic-size: none !important; }
+.sec#catalog, .sec#catalog *, .sec#faq, .sec#faq * { content-visibility: visible !important; contain-intrinsic-size: none !important; }
 #certificate_widget .page, #certificate_widget .certifications, #certificate_widget .certifications__list { width: 100% !important; max-width: 100%; }
 #certificate_widget .cert { width: 100%; max-width: 340px; min-width: 0; }
 #certificate_widget .cert__head { aspect-ratio: 600 / 395; }
