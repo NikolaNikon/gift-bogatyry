@@ -457,3 +457,58 @@ main > .sec { content-visibility: auto; contain-intrinsic-size: auto 900px; }
   .logo img { height: 36px; }
   .hdr .btn-sm { white-space: nowrap; font-size: 13px; padding: 9px 14px; }
 }
+
+/* ===== Каталог: реальные продукты и виджет E-Gift ===== */
+.prod { list-style: none; margin: 28px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pd { background: #fff; border: 1px solid #e7e2dc; border-radius: 20px; padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 6px; }
+.pd-price { font-family: var(--font-unbounded), sans-serif; font-weight: 600; font-size: 30px; color: var(--graphite, #3B3B3B); line-height: 1; margin: 0; }
+.pd-price span { font-size: 18px; color: #8a7f74; }
+.pd h3 { font-size: 16px; margin: 8px 0 0; }
+.pd p { margin: 0; color: #5c554e; font-size: 15px; }
+.pd-meta { font-size: 13px !important; color: #8a7f74 !important; margin-top: 6px !important; }
+.deliv { max-width: 760px; margin: 0 auto 26px; text-align: center; color: #4a443e; font-size: 15px; line-height: 1.55; }
+.deliv b { color: var(--graphite, #3B3B3B); }
+.egift { max-width: 980px; margin: 0 auto 26px; background: #fff; border: 1px solid #e7e2dc; border-radius: 24px; padding: 26px 20px 22px; }
+.egift-h { font-family: var(--font-unbounded), sans-serif; font-weight: 500; font-size: 17px; text-align: center; margin: 0 0 14px; }
+#certificate_widget { max-width: 920px; margin: 0 auto; }
+@media (max-width: 860px) { .prod { grid-template-columns: 1fr; } }
+
+/* ===== Юридические страницы ===== */
+.hdr.lh { position: sticky; top: 0; }
+.hdr.lh .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+.legal { padding: 40px 0 70px; }
+.legal .wrap { max-width: 820px; }
+.crumbs { font-size: 14px; color: #8a7f74; margin-bottom: 10px; }
+.crumbs a { color: inherit; }
+.legal h1 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 8px; }
+.legal h2 { font-size: 20px; margin: 34px 0 10px; }
+.legal p, .legal li { color: #3f3a35; line-height: 1.65; }
+.legal a { color: var(--beige-a, #A9652B); }
+.legal-date { color: #8a7f74; font-size: 14px; }
+.req { display: grid; grid-template-columns: 180px 1fr; gap: 8px 18px; background: #f7f3ee; border-radius: 16px; padding: 18px 20px; }
+.req dt { color: #8a7f74; font-size: 14px; }
+.req dd { margin: 0; }
+@media (max-width: 600px) { .req { grid-template-columns: 1fr; gap: 2px; } .req dd { margin-bottom: 8px; } .lh .logo-sub { display: none; } }
+
+/* Виджет E-Gift: вписываем в наш контейнер (их CSS фиксирует ширины под свою страницу) */
+#certificate_widget .page { max-width: none; }
+#certificate_widget .page__inner { padding: 0 !important; }
+#certificate_widget .certifications { width: 100% !important; max-width: 100%; }
+#certificate_widget .certifications__list { justify-content: center; margin: 0 -12px; }
+#certificate_widget .cert { flex: 1 1 280px; max-width: 340px; }
+@media (max-width: 640px) {
+  #certificate_widget .certifications__list { margin: 0; }
+  #certificate_widget .cert { flex: 1 1 100%; max-width: none; padding: 0 0 22px; }
+}
+#certificate_widget .cert { min-width: 0; }
+#certificate_widget .cert__info { white-space: normal; height: auto; min-height: 48px; }
+#certificate_widget .cert__head img, #certificate_widget .cert__image { width: 100%; }
+/* content-visibility создаёт containing block: fixed-попап виджета прилипал бы к секции, а не к окну */
+.sec#catalog, .sec#catalog * { content-visibility: visible !important; contain-intrinsic-size: none !important; }
+#certificate_widget .page, #certificate_widget .certifications, #certificate_widget .certifications__list { width: 100% !important; max-width: 100%; }
+#certificate_widget .cert { width: 100%; max-width: 340px; min-width: 0; }
+#certificate_widget .cert__head { aspect-ratio: 600 / 395; }
+#certificate_widget .cert__head img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) { #certificate_widget .cert { max-width: none; } }
+#certificate_widget { min-width: 0 !important; }
+.ftr:has(> .ftr-b:first-child) { padding-top: 22px; }

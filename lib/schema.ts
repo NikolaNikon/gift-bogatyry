@@ -3,6 +3,7 @@ import {
   CATALOG,
   CONTACTS,
   FAQ,
+  LEGAL,
   PAYMENT_METHODS,
   SITE_URL,
 } from "./site";
@@ -84,6 +85,25 @@ export function buildJsonLd() {
     },
   };
 
+  // Продавец (ИП Хабарова) — сторона договора и получатель оплаты в ЮKassa
+  const seller = {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/requisites#seller`,
+    name: LEGAL.seller.full,
+    url: `${SITE_URL}/requisites`,
+    taxID: LEGAL.seller.inn,
+    telephone: LEGAL.seller.phone,
+    email: LEGAL.seller.email,
+    address: {
+      "@type": "PostalAddress",
+      postalCode: "350012",
+      addressLocality: "Краснодар",
+      addressRegion: "Краснодарский край",
+      streetAddress: "ул. Красных Партизан, д. 1/4, корп. 9, кв. 23",
+      addressCountry: "RU",
+    },
+  };
+
   const product: Record<string, unknown> = {
     "@type": "Product",
     "@id": `${SITE_URL}/#product`,
@@ -94,7 +114,7 @@ export function buildJsonLd() {
     image: [abs("/images/og-image.jpg"), abs("/images/hero.webp")],
     category: "GiftCertificate",
     brand: { "@type": "Brand", name: brand.name },
-    seller: { "@id": `${brand.url}/#organization` },
+    seller: { "@id": seller["@id"] },
     isRelatedTo: [
       { "@id": mainBath["@id"] },
       { "@id": secondBath["@id"] },
@@ -113,7 +133,16 @@ export function buildJsonLd() {
       offerCount: CATALOG.length,
       availability: "https://schema.org/InStock",
       url: `${SITE_URL}/#catalog`,
-      seller: { "@id": `${brand.url}/#organization` },
+      seller: { "@id": seller["@id"] },
+      offers: CATALOG.map((c) => ({
+        "@type": "Offer",
+        name: c.name,
+        price: c.price,
+        priceCurrency: "RUB",
+        availability: "https://schema.org/InStock",
+        url: `${SITE_URL}/#catalog`,
+        seller: { "@id": seller["@id"] },
+      })),
     };
   }
 
@@ -175,6 +204,6 @@ export function buildJsonLd() {
 
   return {
     "@context": "https://schema.org",
-    "@graph": [brandOrg, website, webPage, breadcrumbs, mainBath, secondBath, product, faq, howTo],
+    "@graph": [seller, brandOrg, website, webPage, breadcrumbs, mainBath, secondBath, product, faq, howTo],
   };
 }

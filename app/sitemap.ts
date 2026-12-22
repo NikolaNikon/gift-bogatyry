@@ -16,5 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         `${SITE_URL}/images/banya-zone.webp`,
       ],
     },
+    { url: SITE_URL + "/oferta", lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
+    { url: SITE_URL + "/requisites", lastModified: new Date(), changeFrequency: "yearly", priority: 0.3 },
   ];
 }

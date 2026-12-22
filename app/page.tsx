@@ -1,11 +1,14 @@
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
+import Script from "next/script";
 import {
   BUY_STEPS,
   CATALOG,
   CONCEPT,
   CONTACTS,
+  EGIFT,
   FAQ,
+  LEGAL,
   PAINS,
   PAYMENT_METHODS,
   RECIPIENTS,
@@ -298,36 +301,38 @@ export default function Home() {
             <Reveal className="sec-h">
               <p className="eyebrow">Каталог</p>
               <h2 id="catalog-title">Выберите подарок</h2>
-              <p className="sub">Номиналы, стоимость и срок действия — в официальном каталоге Чистопар.</p>
+              <p className="sub">
+                Три номинала на выбор, цена равна номиналу. Сертификат действует {EGIFT.validMonths} месяцев в двух банях.
+              </p>
             </Reveal>
-            <Reveal className="widget" role="region" aria-label="Каталог сертификатов">
-              <div className="w-bar">
-                <span className="w-dots" aria-hidden="true"><i /><i /><i /></span>
-                <span className="w-pill">Официальный каталог <b>Чистопар</b></span>
-                <span className="w-note">Макет: здесь будет реальный каталог</span>
-              </div>
-              <div className="w-body">
-                <div className="w-tabs" role="tablist" aria-label="Разделы каталога">
-                  <span className="w-tab on" role="tab" aria-selected="true">Сертификаты</span>
-                  <span className="w-tab" role="tab" aria-selected="false">Открытка к подарку</span>
-                </div>
-                <div className="sk-grid">
-                  {(CATALOG.length ? CATALOG : [null, null, null]).map((c, i) => (
-                    <div className="sk" key={c?.name ?? i}>
-                      <div className={`blk pat ${["wood", "tile", "round"][i % 3]}`} style={{ background: ["var(--beige-l)", "var(--green-l)", "var(--blue-l)"][i % 3] }}>
-                        <span>{c ? c.name : "Позиция каталога"}</span>
-                      </div>
-                      <div className="ln" />
-                      <div className="ln s" />
-                      <div className="row">
-                        <span className="price">{c ? `${c.price.toLocaleString("ru-RU")} ₽` : "— ₽"}</span>
-                        <span className="go">Выбрать</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
+            {/* Продукты с ценами — для покупателя и для проверки ЮKassa */}
+            <ul className="prod" role="list">
+              {CATALOG.map((c, i) => (
+                <Reveal as="li" key={c.name} className="pd" delay={i * 70}>
+                  <p className="pd-price">
+                    {c.price.toLocaleString("ru-RU")} <span>₽</span>
+                  </p>
+                  <h3>{c.name}</h3>
+                  {c.description && <p>{c.description}</p>}
+                  <p className="pd-meta">Срок: {Math.round((c.validDays ?? 365) / 30)} мес. · Цена = номинал</p>
+                </Reveal>
+              ))}
+            </ul>
+            <p className="deliv">
+              <b>Как получить:</b> электронный сертификат с QR-кодом приходит на e-mail сразу после оплаты, вместе с чеком.
+              Покажите его на кассе любой из двух бань. Печатная доставка не требуется.
+            </p>
+            {/* Реальный виджет продаж E-Gift: вставляет свою разметку в #certificate_widget */}
+            <div className="egift" role="region" aria-label="Покупка сертификата">
+              <p className="egift-h">Выберите номинал и оплатите</p>
+              <div id="certificate_widget" />
+              <noscript>
+                <p>
+                  Для покупки нужен JavaScript. Без него позвоните {LEGAL.seller.phone} или напишите на {LEGAL.seller.email}.
+                </p>
+              </noscript>
+            </div>
+            <Script src={EGIFT.widgetSrc} strategy="afterInteractive" />
             <Reveal className="yk" id="payment">
               <span className="yk-badge">ЮKassa</span>
               <b>Оплата любым удобным способом</b>
@@ -508,22 +513,29 @@ export default function Home() {
           <div>
             <h2>Документы</h2>
             <a href="#terms">Условия и ограничения</a>
-            <a href="#">Оферта</a>
-            <a href="#">Правила применения сертификата</a>
-            <a href="#">Политика обработки персональных данных</a>
+            <a href="/oferta">Публичная оферта</a>
+            <a href="/requisites">Реквизиты и контакты</a>
+            <a href="https://metechcards.ru/offer" rel="noopener">
+              Политика обработки персональных данных
+            </a>
           </div>
           <div>
             <h2>Оплата</h2>
             <p>Платежи проводит ЮKassa. Данные карты не хранятся на сайте.</p>
             <p className="ftr-seller">
-              Продавец: <span className="ph">наименование, ИНН / ОГРН</span>
+              Продавец: {LEGAL.seller.full}.
+              <br />
+              ИНН {LEGAL.seller.inn}, ОГРНИП {LEGAL.seller.ogrnip}.
             </p>
           </div>
         </div>
         <div className="wrap ftr-b">
           <span>© {new Date().getFullYear()} «Три Богатыря» · Парим с {MB.since} года</span>
           <span>
-            Сертификаты продаёт {brand.name} · <a className="inline-link" href={brand.url} rel="noopener">chistopar.ru</a>
+            {LEGAL.seller.short} · ИНН {LEGAL.seller.inn} · ОГРНИП {LEGAL.seller.ogrnip} ·{" "}
+            <a className="inline-link" href="/requisites">
+              Реквизиты
+            </a>
           </span>
         </div>
       </footer>

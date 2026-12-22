@@ -13,9 +13,10 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*a, directory=ROOT, **kw)
 
     def send_head(self):
-        path = self.translate_path(self.path)
-        if os.path.isdir(path):
-            path = os.path.join(path, "index.html")
+        # как nginx: try_files $uri.html $uri $uri/index.html
+        raw = self.translate_path(self.path)
+        cands = [raw.rstrip("/") + ".html", raw, os.path.join(raw, "index.html")]
+        path = next((c for c in cands if os.path.isfile(c)), raw)
         if not os.path.isfile(path):
             self.send_error(404)
             return None
