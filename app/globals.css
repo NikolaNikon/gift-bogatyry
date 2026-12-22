@@ -343,11 +343,12 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 .pay-note { margin-top: 14px; font-size: 14px; color: var(--mut); max-width: 760px; }
 
 .cta-band { padding: 56px 0; }
+.cta-in { background: #2f2b28; border-radius: 28px; padding: 44px 48px; box-shadow: 0 24px 60px rgba(0,0,0,.18); }
 .cta-in { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
 .cta-in h2 { font-size: 34px; margin-bottom: 8px; color: #fff; }
 .cta-in p { color: #eafaf6; font-size: 17px; }
-.cta-in .btn-dark { background: #2b2b2b; color: #fff; padding: 18px 32px; font-size: 16px; box-shadow: 0 14px 30px rgba(0,0,0,.18); }
-.cta-in .btn-dark:hover { background: #222; }
+.cta-in .btn-dark { background: var(--beige-a); color: #fff; padding: 18px 32px; font-size: 16px; box-shadow: 0 14px 30px rgba(0,0,0,.18); }
+.cta-in .btn-dark:hover { background: #8f5321; }
 
 /* ---------- анимации ---------- */
 @keyframes giftFloat { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-8px); } }
@@ -446,7 +447,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .sch-item { font-size: 15px; padding: 12px 14px; gap: 10px; }
   .sch-item .dot { flex: 0 0 auto; }
   .concept { grid-template-columns: 1fr; gap: 14px; margin-bottom: 26px; }
-  .cta-in { gap: 22px; }
+  .cta-in { gap: 22px; padding: 28px 20px; border-radius: 22px; }
   .cta-in h2 { font-size: 26px; overflow-wrap: anywhere; }
   .cta-in .btn { width: 100%; }
   .sup-c { padding: 22px 18px; border-radius: 20px; }
