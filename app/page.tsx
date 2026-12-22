@@ -3,7 +3,6 @@ import Reveal from "@/components/Reveal";
 import Script from "next/script";
 import {
   BUY_STEPS,
-  CATALOG,
   CONTACTS,
   EGIFT,
   FAQ,
@@ -284,23 +283,7 @@ export default function Home() {
             <Reveal className="sec-h">
               <p className="eyebrow">Каталог</p>
               <h2 id="catalog-title">Выберите подарок</h2>
-              <p className="sub">
-                Три номинала на выбор, цена равна номиналу. Сертификат действует {EGIFT.validMonths} месяцев в двух банях.
-              </p>
             </Reveal>
-            {/* Продукты с ценами — для покупателя и для проверки ЮKassa */}
-            <ul className="prod" role="list">
-              {CATALOG.map((c, i) => (
-                <Reveal as="li" key={c.name} className="pd" delay={i * 70}>
-                  <p className="pd-price">
-                    {c.price.toLocaleString("ru-RU")} <span>₽</span>
-                  </p>
-                  <h3>{c.name}</h3>
-                  {c.description && <p>{c.description}</p>}
-                  <p className="pd-meta">Срок: {Math.round((c.validDays ?? 365) / 30)} мес. · Цена = номинал</p>
-                </Reveal>
-              ))}
-            </ul>
             {/* Реальный виджет продаж E-Gift: вставляет свою разметку в #certificate_widget */}
             <div className="egift" role="region" aria-label="Покупка сертификата">
               <p className="egift-h">Выберите номинал и оплатите</p>

@@ -471,16 +471,9 @@ main > .sec { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 }
 
 /* ===== Каталог: реальные продукты и виджет E-Gift ===== */
-.prod { list-style: none; margin: 28px 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.pd { background: #fff; border: 1px solid #e7e2dc; border-radius: 20px; padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 6px; }
-.pd-price { font-family: var(--font-unbounded), sans-serif; font-weight: 600; font-size: 30px; color: var(--graphite, #3B3B3B); line-height: 1; margin: 0; }
-.pd-price span { font-size: 18px; color: #8a7f74; }
-.pd h3 { font-size: 16px; margin: 8px 0 0; }
-.pd p { margin: 0; color: #5c554e; font-size: 15px; }
-.pd-meta { font-size: 13px !important; color: #8a7f74 !important; margin-top: 6px !important; }
 .deliv { max-width: 760px; margin: 0 auto 26px; text-align: center; color: #4a443e; font-size: 15px; line-height: 1.55; }
 .deliv b { color: var(--graphite, #3B3B3B); }
-.egift { max-width: 980px; margin: 0 auto 26px; background: #fff; border: 1px solid #e7e2dc; border-radius: 24px; padding: 26px 20px 22px; }
+.egift { max-width: 980px; margin: 36px auto 26px; background: #fff; border: 1px solid #e7e2dc; border-radius: 24px; padding: 26px 20px 22px; }
 .egift-h { font-family: var(--font-unbounded), sans-serif; font-weight: 500; font-size: 17px; text-align: center; margin: 0 0 14px; }
 #certificate_widget { max-width: 920px; margin: 0 auto; }
 @media (max-width: 860px) { .prod { grid-template-columns: 1fr; } }
