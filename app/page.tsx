@@ -10,7 +10,6 @@ import {
   PAYMENT_METHODS,
   RECIPIENTS,
   SOLUTIONS,
-  TERMS,
   USE_STEPS,
 } from "@/lib/site";
 
@@ -363,25 +362,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ================= Условия ================= */}
-        <section className="sec" id="terms" aria-labelledby="terms-title">
-          <div className="wrap">
-            <Reveal className="sec-h">
-              <p className="eyebrow">Условия и ограничения</p>
-              <h2 id="terms-title">Важно знать до покупки</h2>
-            </Reveal>
-            <ul className="cond" role="list">
-              {TERMS.map((t, i) => (
-                <Reveal as="li" key={t.title} className="cc" delay={i * 70}>
-                  <span className="ic" aria-hidden="true" />
-                  <h3>{t.title}</h3>
-                  <p>{t.text}</p>
-                </Reveal>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         {/* ================= FAQ ================= */}
         <section className="sec beige pat round" id="faq" aria-labelledby="faq-title">
           <div className="wrap">
@@ -468,7 +448,6 @@ export default function Home() {
           </div>
           <div>
             <h2>Документы</h2>
-            <a href="#terms">Условия и ограничения</a>
             <a href="/oferta">Публичная оферта</a>
             <a href="/requisites">Реквизиты и контакты</a>
             <a href="https://metechcards.ru/offer" rel="noopener">

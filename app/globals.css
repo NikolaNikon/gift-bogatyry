@@ -385,7 +385,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .hero .wrap, .what, .use { grid-template-columns: 1fr; gap: 52px; }
   .hero h1 { font-size: 42px; }
   .hero-media { max-width: 560px; }
-  .pains, .steps, .cond, .who { grid-template-columns: 1fr 1fr; }
+  .pains, .steps, .who { grid-template-columns: 1fr 1fr; }
   .solve, .sup, .concept { grid-template-columns: 1fr; }
   .baths { grid-template-columns: 1fr; }
   .ftr .wrap:first-child { grid-template-columns: 1fr 1fr; }
