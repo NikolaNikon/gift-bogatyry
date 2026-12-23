@@ -159,18 +159,6 @@ export default function Home() {
               <h2 id="baths-title">Один сертификат — две бани</h2>
               <p className="sub">Подарок под любой формат: шумная мужская компания или закрытая баня с чаном.</p>
             </Reveal>
-            <Reveal className="scheme" aria-label="Как работает сертификат Чистопар: один сертификат действует в двух банях">
-              <div className="sch-card">
-                <span className="sch-lbl">1 подарок</span>
-                <b>Сертификат Чистопар</b>
-                <span className="sch-sub">на кассе — QR-код</span>
-              </div>
-              <div className="sch-arrows" aria-hidden="true"><span /><span /></div>
-              <div className="sch-list">
-                <div className="sch-item"><i className="dot g" aria-hidden="true" />Три Богатыря · Краснодар</div>
-                <div className="sch-item"><i className="dot b" aria-hidden="true" />Тимашевские бани · Тимашевск</div>
-              </div>
-            </Reveal>
             <div className="baths">
               <Reveal as="article" className="bath">
                 <div className="ph-img">
