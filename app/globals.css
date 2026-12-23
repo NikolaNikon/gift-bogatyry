@@ -95,6 +95,7 @@ h1, h2, h3 { font-family: var(--h); font-weight: 500; letter-spacing: -0.01em; l
 .nav { display: flex; gap: 28px; }
 .nav a { color: #edeae6; text-decoration: none; font-size: 15px; font-weight: 600; white-space: nowrap; opacity: 0.88; transition: color 0.2s, opacity 0.2s; }
 .nav a:hover { opacity: 1; color: var(--beige-l); }
+.nav .l-short { display: none; }
 .hdr-r { margin-left: auto; display: flex; align-items: center; gap: 14px; }
 .burger {
   display: none; width: 44px; height: 44px; border-radius: 14px; border: 2px solid rgba(255, 255, 255, 0.25);
@@ -374,14 +375,16 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 
 /* ---------- адаптив ---------- */
 @media (max-width: 1080px) {
-  .nav {
-    display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0;
-    background: var(--g2); border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 8px 32px 18px;
-    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.3);
-  }
-  .nav.open { display: flex; animation: fadeIn 0.25s var(--ease); }
-  .nav a { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-  .burger { display: flex; }
+  /* Меню без бургера: вторая строка шапки, короткие подписи, без горизонтального скролла */
+  html { scroll-padding-top: 142px; }
+  .hdr .wrap { flex-wrap: wrap; height: auto; row-gap: 0; padding-top: 14px; }
+  .logo { order: 1; }
+  .hdr-r { order: 2; }
+  .nav { order: 3; flex-basis: 100%; justify-content: center; gap: 26px; padding: 8px 0 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 14px; }
+  .nav a { padding: 4px 0 8px; font-size: 14.5px; border-bottom: 2px solid transparent; }
+  .nav a:hover { border-bottom-color: var(--beige); }
+  .nav .l-long { display: none; }
+  .nav .l-short { display: inline; }
   .hero .wrap, .what, .use { grid-template-columns: 1fr; gap: 52px; }
   .hero h1 { font-size: 42px; }
   .hero-media { max-width: 560px; }
@@ -391,10 +394,11 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .ftr .wrap:first-child { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  html { scroll-padding-top: 76px; }
+  html { scroll-padding-top: 134px; }
   .wrap { padding: 0 20px; }
-  .hdr .wrap { height: 66px; gap: 12px; }
-  .nav { top: 66px; padding: 8px 20px 18px; }
+  .hdr .wrap { gap: 12px; padding-top: 12px; }
+  .nav { gap: 15px; margin-top: 12px; padding: 6px 0 10px; }
+  .nav a { font-size: 13.5px; padding: 4px 0 6px; }
   .logo img { height: 34px; }
   .logo-sub { font-size: 10.5px; max-width: 62px; gap: 8px; padding-left: 9px; }
   .btn-sm { padding: 10px 16px; font-size: 13px; }
@@ -457,7 +461,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 @media (max-width: 360px) { .sup-c .big { font-size: 18.5px; } }
 
 /* Нижние секции рендерим по мере прокрутки — меньше работы главного потока при загрузке */
-main > .sec { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+main > .sec { content-visibility: visible; }/* было content-visibility:auto, но плейсхолдеры 900px ломали переходы по меню (якоря)
 
 /* ---------- 404 ---------- */
 .nf { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }

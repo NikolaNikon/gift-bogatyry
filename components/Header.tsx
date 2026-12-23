@@ -3,15 +3,14 @@
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "#why", label: "Почему сертификат" },
-  { href: "#baths", label: "Где действует" },
-  { href: "#catalog", label: "Каталог" },
-  { href: "#who", label: "Кому подарить" },
-  { href: "#faq", label: "Вопросы" },
+  { href: "#why", label: "Почему сертификат", short: "Зачем" },
+  { href: "#baths", label: "Где действует", short: "Бани" },
+  { href: "#catalog", label: "Каталог", short: "Каталог" },
+  { href: "#who", label: "Кому подарить", short: "Кому" },
+  { href: "#faq", label: "Вопросы", short: "Вопросы" },
 ];
 
 export default function Header() {
-  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -20,13 +19,6 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
 
   return (
     <header className={`hdr${scrolled ? " is-scrolled" : ""}`}>
@@ -37,10 +29,12 @@ export default function Header() {
           <img src="/images/logo-tb-white.png" alt="Три Богатыря — баня в Краснодаре" width={374} height={169} fetchPriority="high" />
           <span className="logo-sub">сертификат Чистопар</span>
         </a>
-        <nav id="menu" className={`nav${open ? " open" : ""}`} aria-label="Основное меню">
+        {/* Навигация всегда видна: на десктопе — в строке шапки, на телефоне — второй строкой */}
+        <nav id="menu" className="nav" aria-label="Основное меню">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
-              {l.label}
+            <a key={l.href} href={l.href}>
+              <span className="l-long">{l.label}</span>
+              <span className="l-short" aria-hidden="true">{l.short}</span>
             </a>
           ))}
         </nav>
@@ -48,18 +42,6 @@ export default function Header() {
           <a className="btn btn-beige btn-sm" href="#catalog">
             Купить сертификат
           </a>
-          <button
-            type="button"
-            className={`burger${open ? " open" : ""}`}
-            aria-label={open ? "Закрыть меню" : "Открыть меню"}
-            aria-expanded={open}
-            aria-controls="menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
         </div>
       </div>
     </header>
